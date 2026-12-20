@@ -1,5 +1,5 @@
 import SwiftUI
-import SwiftCs
+import SwiftCsPreview
 
 public struct FeatureList: View {
     @State public var bool: [Bool] = [false, false, false]
