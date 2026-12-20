@@ -1,9 +1,13 @@
 import SwiftUI
-import SwiftCsPreview
 
 public struct FeatureList: View {
+    @State public var SIui = true
+    @State public var dragOffset: CGFloat = 0
     @State public var bool: [Bool] = [false, false, false]
     @State public var color: Bool = false
+    @State public var Val: Int = 0
+    @StateObject private var viewModel = ReleaseFetcher()
+    var item = ["1.2.3P", "1.2.3[Preview-2]"]
     
     public var unevroundedrect: UnevenRoundedRectangle {
         UnevenRoundedRectangle(topLeadingRadius: 15, bottomLeadingRadius: 0, bottomTrailingRadius: 15, topTrailingRadius: 0, style: .continuous)
@@ -117,14 +121,26 @@ public struct FeatureList: View {
                         Text("GlossyElements")
                             .font(.system(size: 20, weight: .semibold, design: .rounded))
                             .padding(.top, 10)
+                        GlossyStepperShow()
+                            .padding(.horizontal, 20)
                         GlossyButtonShow()
                         GlossyToggleShow()
-                        
+                        Text("Shape")
+                            .font(.system(size: 20, weight: .semibold, design: .rounded))
+                            .padding(.top, 10)
+                        TriangleShapeShow()
                         VStack(spacing: 2){
                             Text("Made by Nvxxichizann on Github")
                                 .font(.system(size: 15, weight: .light, design: .rounded))
-                            Text("This project uses MIT License")
+                            Text("This project uses Unlicense License")
                                 .font(.system(size: 10, weight: .light, design: .rounded))
+                            Image(systemName: "cube.transparent")
+                                .font(.system(size: 15, weight: .light))
+                            Button("Settings & Information") {
+                                withAnimation(.bouncy){
+                                    SIui = true
+                                }
+                            }
                         }
                         .padding(.top, 5)
                     }
@@ -143,11 +159,12 @@ public struct FeatureList: View {
                         .clipShape(unevroundedrect)
                         .padding(5)
                         .opacity(0.5)
-                    Text("Ver: 1.2.2")
+                    Text("Ver: 1.2.3")
                         .foregroundStyle(.black)
                         .padding(8)
                 }
             }
+            SIinterface()
         }
     }
     
@@ -176,6 +193,116 @@ public struct FeatureList: View {
             Text(bool[2] ? "GlossyToggle: isOn" : "GlossyToggle: Box")
             GlossyToggle($bool[2], type: .box(.power))
         }
+    }
+    
+    public func GlossyStepperShow() -> some View {
+        VStack {
+            GlossyStepper(style: .disconnect(.capsule) ,value: $Val ,range: 0...6){
+                Text(Val == 6 ? "S" : Val == 5 ? "St" : Val == 4 ? "Ste" : Val == 3 ? "Step" : Val == 2 ? "Stepp" : Val == 1 ? "Steppe" : "Stepper")
+            }
+        }
+    }
+    
+    public func TriangleShapeShow() -> some View {
+        VStack {
+            Text("Triangle")
+            Triangle()
+                .frame(width: 120, height: 100)
+            Text("RightTriangle")
+            RightTriangle()
+                .frame(width: 100, height: 100)
+        }
+    }
+    
+    @ViewBuilder
+    public func SIinterface() -> some View {
+        ZStack{
+            if SIui {
+                ZStack {
+                    VStack {
+                        HStack {
+                            Text("Settings & Info")
+                                .font(.system(size: 20, weight: .bold, design: .rounded))
+                            Button(action: {
+                                withAnimation(.bouncy){
+                                    SIui = false
+                                }}, 
+                                   label: {Image(systemName: "xmark") .font(.system(size: 20, weight: .semibold))})
+                        }
+                        ScrollView() {
+                            LazyVStack {
+                                Text("Settings")
+                                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                                Text("Information")
+                                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                                Info()
+                                Text("Support")
+                                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                                Text("Contact")
+                                Link(destination: URL(string: "mailto:navaxichizann@icloud.com")!, label: {
+                                    HStack {
+                                        Text("Email")
+                                        Image(systemName: "envelope")
+                                    }
+                                })
+                                Text("Support us")
+                                Link(destination: URL(string: "https://www.patreon.com/ichizan_studio?utm_campaign=creatorshare_creator")!, label: {
+                                    HStack {
+                                        Text("Patreon")
+                                        Image(systemName: "p.circle")
+                                    } 
+                                })
+                            }
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.top, -5)
+                    }
+                    .padding(5)
+                }
+                .frame(maxWidth: 300, maxHeight: 300)
+                .background(.ultraThinMaterial, in: .rect(cornerRadius: 15))
+                .shadow(radius: 5)
+                .padding()
+                .offset(x: dragOffset)
+                .opacity(1 - Double(abs(dragOffset) / 300))
+                .gesture(
+                    DragGesture()
+                        .onChanged { value in
+                            // Only allow swiping left (negative width)
+                            if value.translation.width < 0 {
+                                dragOffset = value.translation.width
+                            }
+                        }
+                        .onEnded { value in
+                            // If swiped past 100 points, hide the UI
+                            if value.translation.width < -100 {
+                                withAnimation(.bouncy) {
+                                    SIui = false
+                                }
+                            }
+                            // Reset the offset
+                            withAnimation(.spring()) {
+                                dragOffset = 0
+                            }
+                        }
+                )
+                .transition(.move(edge: .leading))
+            }
+        }
+        .task {
+            await viewModel.fetchLatestRelease(owner: "navaxichizann", repo: "SwiftCs")
+        }
+    }
+    
+    public func Info() -> some View {
+        LazyVStack{
+            Text("Version")
+                .font(.system(size: 15, weight: .semibold))
+            Text("Current Version: \(item[1])")
+            Text("Latest Version: \(viewModel.extractedNote)")
+            Text("Update Required: \(viewModel.version == item[0] ? "No" : "Yes")")
+        }
+        .padding(.top, -5)
     }
     
     @ViewBuilder
