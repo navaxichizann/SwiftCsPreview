@@ -9,7 +9,7 @@ Feature List is a way to see all of the features that contains in this Swift pac
 
 ```
 import SwiftUI
-import SwiftCs
+import SwiftCsPreview
 
 struct ContentView: View {
     var body: some View {
