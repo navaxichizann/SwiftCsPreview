@@ -29,21 +29,21 @@ func findExcludedFiles(in targetPath: String) -> [String] {
 }
 
 let package = Package(
-    name: "SwiftCs",
+    name: "SwiftCsPreview",
     platforms: [
         .iOS(.v26),
         .macOS(.v26)
     ],
     products: [
         .library(
-            name: "SwiftCs",
-            targets: ["SwiftCs"]
+            name: "SwiftCsPreview",
+            targets: ["SwiftCsPreview"]
         )
     ],
     targets: [
         .target(
-            name: "SwiftCs",
-            exclude: findExcludedFiles(in: "Sources/SwiftCs")
+            name: "SwiftCsPreview",
+            exclude: findExcludedFiles(in: "Sources/SwiftCsPreview")
         )
     ]
 )
