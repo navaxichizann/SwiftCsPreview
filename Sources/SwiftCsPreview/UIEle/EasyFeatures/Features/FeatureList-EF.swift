@@ -1,7 +1,7 @@
 import SwiftUI
 
 public struct FeatureList: View {
-    @State public var SIui = true
+    @State public var SIui = false
     @State public var dragOffset: CGFloat = 0
     @State public var bool: [Bool] = [false, false, false]
     @State public var color: Bool = false
@@ -132,8 +132,10 @@ public struct FeatureList: View {
                         VStack(spacing: 2){
                             Text("Made by Nvxxichizann on Github")
                                 .font(.system(size: 15, weight: .light, design: .rounded))
-                            Text("This project uses Unlicense License")
+                            Text("This project uses MIT License")
                                 .font(.system(size: 10, weight: .light, design: .rounded))
+                            Text("© 2026 Nvxxichizann")
+                                 .font(.system(size: 10, weight: .light, design: .rounded))
                             Image(systemName: "cube.transparent")
                                 .font(.system(size: 15, weight: .light))
                             Button("Settings & Information") {
