@@ -1,5 +1,5 @@
 # How to use: GlossyStepper
-*/GlossyStepper Ver 1.2.2:1.2.2/*
+*/GlossyStepper Ver 1.2.3:1.2.2/*
 
 GlossyToggle is a highly customizable, modern toggle component for SwiftUI glassmorphism effects, flexible styling.
 
