@@ -1,5 +1,5 @@
 # Feature List
-*/FeatureList ver 1.2.2:1.1.5/*
+*/FeatureList ver 1.2.3:1.1.5/*
 
 Feature List is a way to see all of the features that contains in this Swift package. A way to use this feature is by adding ```FeatureList()``` in to your code.
 
