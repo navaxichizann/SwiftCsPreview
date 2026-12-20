@@ -5,7 +5,7 @@ Feature List is a way to see all of the features that contains in this Swift pac
 
 **Example**
 
-*Must add the package first using this link (https://github.com/navaxichizann/SwiftCs.git)*
+*Must add the package first using this link (https://github.com/navaxichizann/SwiftCsPreview.git)*
 
 ```
 import SwiftUI
