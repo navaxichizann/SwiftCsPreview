@@ -3,11 +3,14 @@ import SwiftUI
 public struct FeatureList: View {
     @State public var SIui = false
     @State public var dragOffset: CGFloat = 0
-    @State public var bool: [Bool] = [false, false, false]
+    @State public var bool: [Bool] = [false, false, false, false]
     @State public var color: Bool = false
     @State public var Val: Int = 0
+    @State public var Alert: [Bool] = [false, false, false, false, false]
+    @State public var skipAle: [Bool] = [false, false, false, false]
     @StateObject private var viewModel = ReleaseFetcher()
-    var item = ["1.2.3P", "1.2.3[Preview-2]"]
+    @Environment(\.openURL) public var openlink
+    var item = ["1.2.3P", "1.2.3[Preview-4]"]
     
     public var unevroundedrect: UnevenRoundedRectangle {
         UnevenRoundedRectangle(topLeadingRadius: 15, bottomLeadingRadius: 0, bottomTrailingRadius: 15, topTrailingRadius: 0, style: .continuous)
@@ -135,7 +138,7 @@ public struct FeatureList: View {
                             Text("This project uses MIT License")
                                 .font(.system(size: 10, weight: .light, design: .rounded))
                             Text("© 2026 Nvxxichizann")
-                                 .font(.system(size: 10, weight: .light, design: .rounded))
+                                .font(.system(size: 10, weight: .light, design: .rounded))
                             Image(systemName: "cube.transparent")
                                 .font(.system(size: 15, weight: .light))
                             Button("Settings & Information") {
@@ -148,7 +151,7 @@ public struct FeatureList: View {
                     }
                     .padding(10)
                 }
-                .frame(maxWidth: 300, maxHeight: 457.5)
+                .frame(maxWidth: 350, maxHeight: 457.5)
                 .background(.ultraThinMaterial, in: .rect(cornerRadius: 15))
                 .clipShape(.rect(cornerRadius: 15))
                 .padding(5)
@@ -161,7 +164,7 @@ public struct FeatureList: View {
                         .clipShape(unevroundedrect)
                         .padding(5)
                         .opacity(0.5)
-                    Text("Ver: 1.2.3")
+                    Text("Ver: \(item[0])")
                         .foregroundStyle(.black)
                         .padding(8)
                 }
@@ -224,12 +227,13 @@ public struct FeatureList: View {
                     VStack {
                         HStack {
                             Text("Settings & Info")
-                                .font(.system(size: 20, weight: .bold, design: .rounded))
+                                .font(.system(size: 18.5, weight: .bold, design: .rounded))
                             Button(action: {
-                                withAnimation(.bouncy){
+                                withAnimation(.bouncy) {
                                     SIui = false
-                                }}, 
-                                   label: {Image(systemName: "xmark") .font(.system(size: 20, weight: .semibold))})
+                                } 
+                            }, 
+                                   label: {Image(systemName: "xmark") .font(.system(size: 18.5, weight: .semibold))})
                         }
                         ScrollView() {
                             LazyVStack {
@@ -237,31 +241,28 @@ public struct FeatureList: View {
                                     .font(.system(size: 17, weight: .bold, design: .rounded))
                                 Text("Information")
                                     .font(.system(size: 17, weight: .bold, design: .rounded))
+                                Gitlink()
+                                    .padding(.bottom, -2)
                                 Info()
                                 Text("Support")
                                     .font(.system(size: 17, weight: .bold, design: .rounded))
                                 Text("Contact")
-                                Link(destination: URL(string: "mailto:navaxichizann@icloud.com")!, label: {
-                                    HStack {
-                                        Text("Email")
-                                        Image(systemName: "envelope")
-                                    }
-                                })
+                                    .padding(.bottom, -2)
+                                SupportC()
+                                    .padding(.vertical, -5)
                                 Text("Support us")
-                                Link(destination: URL(string: "https://www.patreon.com/ichizan_studio?utm_campaign=creatorshare_creator")!, label: {
-                                    HStack {
-                                        Text("Patreon")
-                                        Image(systemName: "p.circle")
-                                    } 
-                                })
+                                    .padding(.vertical, -1)
+                                SupportU()
+                                    .padding(.vertical, -5)
                             }
+                            .padding(.bottom, 10)
                         }
                         .padding(.horizontal, 10)
                         .padding(.top, -5)
                     }
                     .padding(5)
                 }
-                .frame(maxWidth: 300, maxHeight: 300)
+                .frame(maxWidth: 350, maxHeight: 300)
                 .background(.ultraThinMaterial, in: .rect(cornerRadius: 15))
                 .shadow(radius: 5)
                 .padding()
@@ -288,7 +289,7 @@ public struct FeatureList: View {
                             }
                         }
                 )
-                .transition(.move(edge: .leading))
+                .transition(.move(edge: .leading).combined(with: .opacity))
             }
         }
         .task {
@@ -297,7 +298,7 @@ public struct FeatureList: View {
     }
     
     public func Info() -> some View {
-        LazyVStack{
+        LazyVStack {
             Text("Version")
                 .font(.system(size: 15, weight: .semibold))
             Text("Current Version: \(item[1])")
@@ -307,6 +308,131 @@ public struct FeatureList: View {
         .padding(.top, -5)
     }
     
+    public func SupportC() -> some View {
+        LazyVStack {
+            Button(action: {
+                if !skipAle[0] {
+                    Alert[0] = true
+                    skipAle[0] = true
+                } else {
+                    openlink(URL(string: "mailto:navaxichizann@icloud.com")!)
+                }
+            }, label: {
+                Text("Email")
+                Image(systemName: "envelope")}
+            )
+            .alert("Open Email?", isPresented: $Alert[0]) {
+                Button("Open", role: .confirm) {
+                    openlink(URL(string: "mailto:navaxichizann@icloud.com")!)
+                }
+                Button("Cancel", role: .cancel) {
+                }
+            } message: {
+                Text("Open email application to send an email?")
+            }
+            Button(action: {
+                if !skipAle[1] {
+                    Alert[1] = true
+                    skipAle[1] = true
+                } else {
+                    openlink(URL(string: "https://discord.gg/WZf8PVTA")!)
+                }
+            }, label: {
+                Text("Discord")
+                Image(systemName: "bubble.left")
+            })
+            .alert("Open Discord?", isPresented: $Alert[1]) {
+                Button("Open", role: .confirm) {
+                    openlink(URL(string: "https://discord.gg/WZf8PVTA")!)
+                }
+                Button("Cancel", role: .cancel) {
+                }
+            } message: {
+                Text("Open discord application/website to open direct message?")
+            }
+        }
+    }
+    
+    public func SupportU() -> some View {
+        LazyVStack {
+            Button(action: {
+                if !skipAle[2] {
+                    Alert[2] = true
+                    skipAle[2] = true
+                } else {
+                    openlink(URL(string: "https://www.patreon.com/ichizan_studio?utm_campaign=creatorshare_creator")!)
+                }
+            }, label: {
+                Text("Patreon")
+                Image(systemName: "p.circle")
+            })
+            .alert("Open Patreon?", isPresented: $Alert[2]) {
+                Button("Open", role: .confirm) {
+                    openlink(URL(string: "https://www.patreon.com/ichizan_studio?utm_campaign=creatorshare_creator")!)
+                }
+                Button("Cancel", role: .cancel) {
+                }
+            } message: {
+                Text("Open Patreon application/website to visit Ichizan Studio?")
+            }
+        }
+    }
+    
+    public func Gitlink() -> some View {
+        Button(action: {
+            withAnimation(.bouncy) {
+                bool[3] = true
+            }
+        }, label: {
+            Text("Github")
+            Image(systemName: "chevron.left.forwardslash.chevron.right")
+        })
+        .popover(isPresented: $bool[3]) {
+            VStack{
+                Button(action: {
+                    if !skipAle[3] {
+                        Alert[3] = true
+                        skipAle[3] = true
+                    } else {
+                        openlink(URL(string: "https://github.com/navaxichizann/SwiftCs")!)
+                    }
+                }, label: {
+                    Text("SwiftCs")
+                })
+                .alert("Open Github?", isPresented: $Alert[3]) {
+                    Button("Open", role: .confirm) {
+                        openlink(URL(string: "https://github.com/navaxichizann/SwiftCs")!)
+                    }
+                    Button("Cancel", role: .cancel) {
+                    }
+                } message: {
+                    Text("Open Github application/website to visit SwiftCs?")
+                }
+                Button(action: {
+                    if !skipAle[3] {
+                        Alert[4] = true
+                        skipAle[3] = true
+                    } else {
+                        openlink(URL(string: "https://github.com/navaxichizann/SwiftCsPreview")!)
+                    }
+                }, label: {
+                    Text("SwiftCsPreview")
+                })
+                .alert("Open Github?", isPresented: $Alert[4]) {
+                    Button("Open", role: .confirm) {
+                        openlink(URL(string: "https://github.com/navaxichizann/SwiftCsPreview")!)
+                    }
+                    Button("Cancel", role: .cancel) {
+                    }
+                } message: {
+                    Text("Open Github application/website to visit SwiftCsPreview?")
+                }
+            }
+            .padding(10)
+            .padding(.horizontal, 20)
+            .presentationCompactAdaptation(.popover)
+        }
+    }
     @ViewBuilder
     public func ColorGrid(items: [ColorItem]) -> some View {
         let columns = [
@@ -325,7 +451,7 @@ public struct FeatureList: View {
                             .opacity(0.65)
                             .foregroundStyle(item.textColor)
                     )
-                    .transition(.scale.combined(with: .opacity))
+                    .transition(.scale.combined(with: .opacity).combined(with: .blurReplace))
             }
         }
     }
