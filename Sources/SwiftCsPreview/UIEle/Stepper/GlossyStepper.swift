@@ -7,6 +7,15 @@ public enum style {
     public enum looks {
         case circle
         case capsule
+        
+        public enum color {
+            case clear
+            case color(_ colors: colors)
+            public enum colors {
+                case one(_ color: Color)
+                case both
+            }
+        }
     }
 }
 
@@ -36,7 +45,7 @@ public struct GlossyStepper<Label: View>: View {
             case .connect :
                 GlassEffectContainer{
                     HStack(spacing: -15){
-                        Button(action: {Var.wrappedValue -= 1}, label: {
+                        Button(action: {withAnimation(.easeOut){Var.wrappedValue -= 1}}, label: {
                             Image(systemName: "minus") .frame(width: 15, height: 15); Text("")
                         })
                             .disabled(Var.wrappedValue == ins.lowerBound)
@@ -44,7 +53,7 @@ public struct GlossyStepper<Label: View>: View {
                         Divider()
                             .frame(width: 10,height: 29)
                             .glassEffect()
-                        Button(action: {Var.wrappedValue += 1}, label: {
+                        Button(action: {withAnimation(.easeOut){Var.wrappedValue += 1}}, label: {
                             Text(""); Image(systemName: "plus") .frame(width: 15, height: 15)
                         })
                             .disabled(Var.wrappedValue == ins.upperBound)
@@ -54,27 +63,37 @@ public struct GlossyStepper<Label: View>: View {
             case .disconnect(let looks) :
                 switch looks {
                 case .capsule :
-                    HStack(spacing: 5){
-                        Button(action: {Var.wrappedValue -= 1}, label: {Image(systemName: "minus") .frame(width: 15, height: 15)})
-                            .disabled(Var.wrappedValue == ins.lowerBound)
-                            .buttonStyle(.glass)
-                        Button(action: {Var.wrappedValue += 1}, label: {Image(systemName: "plus") .frame(width: 15, height: 15)})
-                            .disabled(Var.wrappedValue == ins.upperBound)
-                            .buttonStyle(.glass)
+                    GlassEffectContainer {
+                        HStack(spacing: 7){
+                            Button(action: {withAnimation(.easeOut){Var.wrappedValue -= 1}}, label: {Image(systemName: "minus") .frame(width: 15, height: 15)})
+                                .disabled(Var.wrappedValue == ins.lowerBound)
+                                .buttonStyle(.glass)
+                            Button(action: {withAnimation(.easeOut){Var.wrappedValue += 1}}, label: {Image(systemName: "plus") .frame(width: 15, height: 15)})
+                                .disabled(Var.wrappedValue == ins.upperBound)
+                                .buttonStyle(.glass)
+                        }
                     }
                 case .circle :
-                    HStack(spacing: 5){
-                        Button(action: {Var.wrappedValue -= 1}, label: {Image(systemName: "minus") .frame(width: 15, height: 15)})
-                            .disabled(Var.wrappedValue == ins.lowerBound)
-                            .buttonStyle(.glass)
-                            .buttonBorderShape(.circle)
-                        Button(action: {Var.wrappedValue += 1}, label: {Image(systemName: "plus") .frame(width: 15, height: 15)})
-                            .disabled(Var.wrappedValue == ins.upperBound)
-                            .buttonStyle(.glass)
-                            .buttonBorderShape(.circle)
+                    GlassEffectContainer {
+                        HStack(spacing: 7){
+                            Button(action: {withAnimation(.easeOut){Var.wrappedValue -= 1}}, label: {Image(systemName: "minus") .frame(width: 15, height: 15)})
+                                .disabled(Var.wrappedValue == ins.lowerBound)
+                                .buttonStyle(.glass)
+                                .buttonBorderShape(.circle)
+                            Button(action: {withAnimation(.easeOut){Var.wrappedValue += 1}}, label: {Image(systemName: "plus") .frame(width: 15, height: 15)})
+                                .disabled(Var.wrappedValue == ins.upperBound)
+                                .buttonStyle(.glass)
+                                .buttonBorderShape(.circle)
+                        }
                     }
                 }
             }
+        }
+    }
+    @ViewBuilder
+    public func Glass() -> some View {
+        HStack{
+            
         }
     }
 }
