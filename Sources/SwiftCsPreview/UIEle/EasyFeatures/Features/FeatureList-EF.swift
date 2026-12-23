@@ -10,7 +10,7 @@ public struct FeatureList: View {
     @State public var skipAle: [Bool] = [false, false, false, false]
     @StateObject private var viewModel = ReleaseFetcher()
     @Environment(\.openURL) public var openlink
-    var item = ["1.2.3P", "1.2.3[Preview-4]"]
+    var item = ["1.2.3P", "1.2.3[Preview-5]"]
     
     public var unevroundedrect: UnevenRoundedRectangle {
         UnevenRoundedRectangle(topLeadingRadius: 15, bottomLeadingRadius: 0, bottomTrailingRadius: 15, topTrailingRadius: 0, style: .continuous)
@@ -99,7 +99,7 @@ public struct FeatureList: View {
                             VStack(spacing: 3) {
                                 Text("Color")
                                     .font(.system(size: 20, weight: .semibold, design: .rounded))
-                                Text(color ? "Show All Colors *36" : "Show imported Colors *21")
+                                Text(color ? "Show All Colors ×36" : "Show imported Colors ×21")
                                     .font(.system(size: 13.5, weight: .light, design: .rounded))
                                     .id(color)
                                     .transition(.opacity.combined(with: .move(edge: .bottom)))
@@ -143,7 +143,7 @@ public struct FeatureList: View {
                                 .font(.system(size: 15, weight: .light))
                             Button("Settings & Information") {
                                 withAnimation(.bouncy){
-                                    SIui = true
+                                    SIui.toggle()
                                 }
                             }
                         }
@@ -151,7 +151,7 @@ public struct FeatureList: View {
                     }
                     .padding(10)
                 }
-                .frame(maxWidth: 350, maxHeight: 457.5)
+                .frame(maxWidth: 350, maxHeight: 445)
                 .background(.ultraThinMaterial, in: .rect(cornerRadius: 15))
                 .clipShape(.rect(cornerRadius: 15))
                 .padding(5)
@@ -160,7 +160,7 @@ public struct FeatureList: View {
                 ZStack {
                     Rectangle()
                         .foregroundStyle(.white)
-                        .frame(width: 82.5, height: 32.5)
+                        .frame(width: 85, height: 32.5)
                         .clipShape(unevroundedrect)
                         .padding(5)
                         .opacity(0.5)
@@ -169,7 +169,9 @@ public struct FeatureList: View {
                         .padding(8)
                 }
             }
+            .padding(.bottom, -2)
             SIinterface()
+                .padding(.top, -2)
         }
     }
     
@@ -265,31 +267,27 @@ public struct FeatureList: View {
                 .frame(maxWidth: 350, maxHeight: 300)
                 .background(.ultraThinMaterial, in: .rect(cornerRadius: 15))
                 .shadow(radius: 5)
-                .padding()
                 .offset(x: dragOffset)
                 .opacity(1 - Double(abs(dragOffset) / 300))
                 .gesture(
                     DragGesture()
                         .onChanged { value in
-                            // Only allow swiping left (negative width)
                             if value.translation.width < 0 {
                                 dragOffset = value.translation.width
                             }
                         }
                         .onEnded { value in
-                            // If swiped past 100 points, hide the UI
                             if value.translation.width < -100 {
                                 withAnimation(.bouncy) {
                                     SIui = false
                                 }
                             }
-                            // Reset the offset
                             withAnimation(.spring()) {
                                 dragOffset = 0
                             }
                         }
                 )
-                .transition(.move(edge: .leading).combined(with: .opacity))
+                .transition(.move(edge: .leading).combined(with: .opacity).combined(with: .blurReplace).combined(with: .scale))
             }
         }
         .task {
@@ -313,7 +311,6 @@ public struct FeatureList: View {
             Button(action: {
                 if !skipAle[0] {
                     Alert[0] = true
-                    skipAle[0] = true
                 } else {
                     openlink(URL(string: "mailto:navaxichizann@icloud.com")!)
                 }
@@ -324,6 +321,7 @@ public struct FeatureList: View {
             .alert("Open Email?", isPresented: $Alert[0]) {
                 Button("Open", role: .confirm) {
                     openlink(URL(string: "mailto:navaxichizann@icloud.com")!)
+                    skipAle[0] = true
                 }
                 Button("Cancel", role: .cancel) {
                 }
@@ -333,7 +331,6 @@ public struct FeatureList: View {
             Button(action: {
                 if !skipAle[1] {
                     Alert[1] = true
-                    skipAle[1] = true
                 } else {
                     openlink(URL(string: "https://discord.gg/WZf8PVTA")!)
                 }
@@ -344,6 +341,7 @@ public struct FeatureList: View {
             .alert("Open Discord?", isPresented: $Alert[1]) {
                 Button("Open", role: .confirm) {
                     openlink(URL(string: "https://discord.gg/WZf8PVTA")!)
+                    skipAle[1] = true
                 }
                 Button("Cancel", role: .cancel) {
                 }
@@ -358,7 +356,6 @@ public struct FeatureList: View {
             Button(action: {
                 if !skipAle[2] {
                     Alert[2] = true
-                    skipAle[2] = true
                 } else {
                     openlink(URL(string: "https://www.patreon.com/ichizan_studio?utm_campaign=creatorshare_creator")!)
                 }
@@ -369,6 +366,7 @@ public struct FeatureList: View {
             .alert("Open Patreon?", isPresented: $Alert[2]) {
                 Button("Open", role: .confirm) {
                     openlink(URL(string: "https://www.patreon.com/ichizan_studio?utm_campaign=creatorshare_creator")!)
+                    skipAle[2] = true
                 }
                 Button("Cancel", role: .cancel) {
                 }
@@ -392,7 +390,6 @@ public struct FeatureList: View {
                 Button(action: {
                     if !skipAle[3] {
                         Alert[3] = true
-                        skipAle[3] = true
                     } else {
                         openlink(URL(string: "https://github.com/navaxichizann/SwiftCs")!)
                     }
@@ -402,6 +399,7 @@ public struct FeatureList: View {
                 .alert("Open Github?", isPresented: $Alert[3]) {
                     Button("Open", role: .confirm) {
                         openlink(URL(string: "https://github.com/navaxichizann/SwiftCs")!)
+                        skipAle[3] = true
                     }
                     Button("Cancel", role: .cancel) {
                     }
@@ -411,7 +409,6 @@ public struct FeatureList: View {
                 Button(action: {
                     if !skipAle[3] {
                         Alert[4] = true
-                        skipAle[3] = true
                     } else {
                         openlink(URL(string: "https://github.com/navaxichizann/SwiftCsPreview")!)
                     }
@@ -421,6 +418,7 @@ public struct FeatureList: View {
                 .alert("Open Github?", isPresented: $Alert[4]) {
                     Button("Open", role: .confirm) {
                         openlink(URL(string: "https://github.com/navaxichizann/SwiftCsPreview")!)
+                        skipAle[3] = true
                     }
                     Button("Cancel", role: .cancel) {
                     }
@@ -451,7 +449,7 @@ public struct FeatureList: View {
                             .opacity(0.65)
                             .foregroundStyle(item.textColor)
                     )
-                    .transition(.scale.combined(with: .opacity).combined(with: .blurReplace))
+                    .transition(.scale.combined(with: .opacity).combined(with: .blurReplace).combined(with: .move(edge: .bottom)))
             }
         }
     }
