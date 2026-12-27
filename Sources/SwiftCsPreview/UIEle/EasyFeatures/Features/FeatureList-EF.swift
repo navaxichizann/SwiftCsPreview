@@ -10,7 +10,7 @@ public struct FeatureList: View {
     @State public var skipAle: [Bool] = [false, false, false, false]
     @StateObject private var viewModel = ReleaseFetcher()
     @Environment(\.openURL) public var openlink
-    var item = ["1.2.3P", "1.2.3[Preview-5]"]
+    var item = ["1.2.3P", "1.2.3[Preview-6]"]
     
     public var unevroundedrect: UnevenRoundedRectangle {
         UnevenRoundedRectangle(topLeadingRadius: 15, bottomLeadingRadius: 0, bottomTrailingRadius: 15, topTrailingRadius: 0, style: .continuous)
@@ -160,10 +160,10 @@ public struct FeatureList: View {
                 ZStack {
                     Rectangle()
                         .foregroundStyle(.white)
-                        .frame(width: 85, height: 32.5)
+                        .frame(width: 82.5, height: 32.5)
                         .clipShape(unevroundedrect)
                         .padding(5)
-                        .opacity(0.5)
+                        .opacity(0.75)
                     Text("Ver: \(item[0])")
                         .foregroundStyle(.black)
                         .padding(8)
@@ -223,47 +223,42 @@ public struct FeatureList: View {
     
     @ViewBuilder
     public func SIinterface() -> some View {
-        ZStack{
+        ZStack {
             if SIui {
-                ZStack {
-                    VStack {
-                        HStack {
-                            Text("Settings & Info")
-                                .font(.system(size: 18.5, weight: .bold, design: .rounded))
-                            Button(action: {
-                                withAnimation(.bouncy) {
-                                    SIui = false
-                                } 
-                            }, 
-                                   label: {Image(systemName: "xmark") .font(.system(size: 18.5, weight: .semibold))})
-                        }
-                        ScrollView() {
+                TabView {
+                    Tab("Settings", systemImage: "gearshape") {
+                        Text("Settings")
+                            .font(.system(size: 17, weight: .bold, design: .rounded))
+                    }
+                    Tab("Information", systemImage: "info") {
+                        ScrollView {
                             LazyVStack {
-                                Text("Settings")
-                                    .font(.system(size: 17, weight: .bold, design: .rounded))
                                 Text("Information")
                                     .font(.system(size: 17, weight: .bold, design: .rounded))
                                 Gitlink()
                                     .padding(.bottom, -2)
                                 Info()
-                                Text("Support")
-                                    .font(.system(size: 17, weight: .bold, design: .rounded))
-                                Text("Contact")
-                                    .padding(.bottom, -2)
-                                SupportC()
-                                    .padding(.vertical, -5)
-                                Text("Support us")
-                                    .padding(.vertical, -1)
-                                SupportU()
-                                    .padding(.vertical, -5)
                             }
-                            .padding(.bottom, 10)
+                            .padding(.vertical, 10)
                         }
-                        .padding(.horizontal, 10)
-                        .padding(.top, -5)
                     }
-                    .padding(5)
+                    Tab("Support", systemImage: "heart") {
+                        VStack {
+                            Text("Support")
+                                .font(.system(size: 17, weight: .bold, design: .rounded))
+                            Text("Contact")
+                                .padding(.bottom, -2)
+                            SupportC()
+                                .padding(.vertical, -5)
+                            Text("Support us")
+                                .padding(.vertical, -1)
+                            SupportU()
+                                .padding(.vertical, -5)
+                        }
+                    }
                 }
+                .clipShape(.rect(cornerRadius: 15))
+                .tabBarMinimizeBehavior(.onScrollDown)
                 .frame(maxWidth: 350, maxHeight: 300)
                 .background(.ultraThinMaterial, in: .rect(cornerRadius: 15))
                 .shadow(radius: 5)
@@ -302,6 +297,28 @@ public struct FeatureList: View {
             Text("Current Version: \(item[1])")
             Text("Latest Version: \(viewModel.extractedNote)")
             Text("Update Required: \(viewModel.version == item[0] ? "No" : "Yes")")
+            Text("Lincense")
+                .font(.system(size: 15, weight: .semibold))
+            RoundedRectangle(cornerRadius: 10)
+                .foregroundStyle(.black.opacity(0.10))
+                .frame(width: 300, height: 250)
+                .overlay(
+                    ScrollView{
+                        Text("""
+                    MIT License
+                    
+                    Copyright (c) 2026 Nvxxichizann
+                    
+                    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+                    
+                    The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+                    
+                    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+                    """)
+                        .font(.system(size: 13, weight: .light))
+                    }
+                    .padding(5)
+                )
         }
         .padding(.top, -5)
     }
@@ -387,43 +404,51 @@ public struct FeatureList: View {
         })
         .popover(isPresented: $bool[3]) {
             VStack{
-                Button(action: {
-                    if !skipAle[3] {
-                        Alert[3] = true
-                    } else {
-                        openlink(URL(string: "https://github.com/navaxichizann/SwiftCs")!)
+                Text("SwiftCs Repositories")
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
+                GlassEffectContainer {
+                    HStack {
+                        Button(action: {
+                            if !skipAle[3] {
+                                Alert[3] = true
+                            } else {
+                                openlink(URL(string: "https://github.com/navaxichizann/SwiftCs")!)
+                            }
+                        }, label: {
+                            Text("Core")
+                        })
+                        .alert("Open Github?", isPresented: $Alert[3]) {
+                            Button("Open", role: .confirm) {
+                                openlink(URL(string: "https://github.com/navaxichizann/SwiftCs")!)
+                                skipAle[3] = true
+                            }
+                            Button("Cancel", role: .cancel) {
+                            }
+                        } message: {
+                            Text("Open Github application/website to visit SwiftCs?")
+                        }
+                        .buttonStyle(.glass)
+                        Button(action: {
+                            if !skipAle[3] {
+                                Alert[4] = true
+                            } else {
+                                openlink(URL(string: "https://github.com/navaxichizann/SwiftCsPreview")!)
+                            }
+                        }, label: {
+                            Text("Preview")
+                        })
+                        .alert("Open Github?", isPresented: $Alert[4]) {
+                            Button("Open", role: .confirm) {
+                                openlink(URL(string: "https://github.com/navaxichizann/SwiftCsPreview")!)
+                                skipAle[3] = true
+                            }
+                            Button("Cancel", role: .cancel) {
+                            }
+                        } message: {
+                            Text("Open Github application/website to visit SwiftCsPreview?")
+                        }
                     }
-                }, label: {
-                    Text("SwiftCs")
-                })
-                .alert("Open Github?", isPresented: $Alert[3]) {
-                    Button("Open", role: .confirm) {
-                        openlink(URL(string: "https://github.com/navaxichizann/SwiftCs")!)
-                        skipAle[3] = true
-                    }
-                    Button("Cancel", role: .cancel) {
-                    }
-                } message: {
-                    Text("Open Github application/website to visit SwiftCs?")
-                }
-                Button(action: {
-                    if !skipAle[3] {
-                        Alert[4] = true
-                    } else {
-                        openlink(URL(string: "https://github.com/navaxichizann/SwiftCsPreview")!)
-                    }
-                }, label: {
-                    Text("SwiftCsPreview")
-                })
-                .alert("Open Github?", isPresented: $Alert[4]) {
-                    Button("Open", role: .confirm) {
-                        openlink(URL(string: "https://github.com/navaxichizann/SwiftCsPreview")!)
-                        skipAle[3] = true
-                    }
-                    Button("Cancel", role: .cancel) {
-                    }
-                } message: {
-                    Text("Open Github application/website to visit SwiftCsPreview?")
+                    .buttonStyle(.glass)
                 }
             }
             .padding(10)
