@@ -1,5 +1,5 @@
 # SwiftCs (SwiftCustoms)
-*/SwiftCs Version: 1.2.3.12/Preview/*
+*/SwiftCs Version: 1.2.3-6.51/Preview/*
 
 A lightweight, customizable Swift package offering custom UI components, shapes, and utility features for SwiftUI applications.
 
