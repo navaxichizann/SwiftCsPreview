@@ -48,5 +48,8 @@ let package = Package(
                 .process("Assets/Resources")
             ]
         )
+    ],
+    dependencies: [
+        .package(url: "https://github.com/navaxichizann/SwiftCsPreview.git", branch: "SwiftCustoms")
     ]
 )
