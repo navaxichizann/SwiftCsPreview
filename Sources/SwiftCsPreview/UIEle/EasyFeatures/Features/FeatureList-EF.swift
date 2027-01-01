@@ -374,6 +374,8 @@ public struct FeatureList: View {
             }, label: {
                 Text("Discord")
                 Image(.discord)
+                    .resizable()
+                    .frame(width: 18, height: 18)
             })
             .alert("Open Discord?", isPresented: $Alert[1]) {
                 Button("Open", role: .confirm) {
@@ -420,6 +422,8 @@ public struct FeatureList: View {
             }
         }, label: {
             Image(.github)
+                .resizable()
+                .frame(width: 18, height: 18)
             Text("Github")
             Image(systemName: "chevron.left.forwardslash.chevron.right")
         })
