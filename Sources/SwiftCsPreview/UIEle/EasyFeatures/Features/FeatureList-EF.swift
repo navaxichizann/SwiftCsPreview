@@ -3,14 +3,14 @@ import SwiftUI
 public struct FeatureList: View {
     @State public var SIui = false
     @State public var dragOffset: CGFloat = 0
-    @State public var bool: [Bool] = [false, false, false, false]
+    @State public var bool: [Bool] = [false, false, false, false, false]
     @State public var color: Bool = false
     @State public var Val: Int = 0
     @State public var Alert: [Bool] = [false, false, false, false, false]
     @State public var skipAle: [Bool] = [false, false, false, false]
     @StateObject private var viewModel = ReleaseFetcher()
     @Environment(\.openURL) public var openlink
-    var item = ["1.2.3P", "1.2.3[Preview-6]"]
+    var item = ["1.2.3-P6", "1.2.3[Preview-6]"]
     
     public var unevroundedrect: UnevenRoundedRectangle {
         UnevenRoundedRectangle(topLeadingRadius: 15, bottomLeadingRadius: 0, bottomTrailingRadius: 15, topTrailingRadius: 0, style: .continuous)
@@ -151,7 +151,7 @@ public struct FeatureList: View {
                     }
                     .padding(10)
                 }
-                .frame(maxWidth: 350, maxHeight: 445)
+                .frame(maxWidth: 600, maxHeight: 445)
                 .background(.ultraThinMaterial, in: .rect(cornerRadius: 15))
                 .clipShape(.rect(cornerRadius: 15))
                 .padding(5)
@@ -160,18 +160,19 @@ public struct FeatureList: View {
                 ZStack {
                     Rectangle()
                         .foregroundStyle(.white)
-                        .frame(width: 82.5, height: 32.5)
+                        .frame(width: 92.5, height: 30)
                         .clipShape(unevroundedrect)
                         .padding(5)
                         .opacity(0.75)
                     Text("Ver: \(item[0])")
+                        .font(.system(size: 13, weight: .light, design: .rounded))
                         .foregroundStyle(.black)
                         .padding(8)
                 }
             }
             .padding(.bottom, -2)
             SIinterface()
-                .padding(.top, -2)
+                .padding(.top, -4)
         }
     }
     
@@ -195,15 +196,28 @@ public struct FeatureList: View {
     
     public func GlossyToggleShow() -> some View {
         LazyVStack{
-            Text(bool[1] ? "GlossyToggle: isOn" : "GlossyToggle: Slider")
+            Text(bool[1] ? "Slider: isOn" : "GlossyToggle: Slider")
             GlossyToggle($bool[1])
-            Text(bool[2] ? "GlossyToggle: isOn" : "GlossyToggle: Box")
-            GlossyToggle($bool[2], type: .box(.power))
+            GlossyToggle($bool[1], glass: .glass(.normal))
+            GlossyToggle($bool[1], glass: .glass(.frosted))
+            Text(bool[4] ? "Switcher: isOn" : "GlossyToggle: Switcher")
+            HStack {
+                GlossyToggle($bool[4], type: .switcher(.power(.one)))
+                GlossyToggle($bool[4], type: .switcher(.power(.one)), glass: .glass(.normal))
+                GlossyToggle($bool[4], type: .switcher(.power(.one)), glass: .glass(.frosted))
+            }
+            Text(bool[2] ? "Box: isOn" : "GlossyToggle: Box")
+            HStack {
+                GlossyToggle($bool[2], type: .box(.power))
+                GlossyToggle($bool[2], type: .box(.power), glass: .glass(.normal))
+                GlossyToggle($bool[2], type: .box(.power), glass: .glass(.frosted))
+            }
         }
     }
     
     public func GlossyStepperShow() -> some View {
         VStack {
+            Text("GlossyStepper")
             GlossyStepper(style: .disconnect(.capsule) ,value: $Val ,range: 0...6){
                 Text(Val == 6 ? "S" : Val == 5 ? "St" : Val == 4 ? "Ste" : Val == 3 ? "Step" : Val == 2 ? "Stepp" : Val == 1 ? "Steppe" : "Stepper")
             }
@@ -240,6 +254,7 @@ public struct FeatureList: View {
                                 Info()
                             }
                             .padding(.vertical, 10)
+                            .padding(.bottom, 40)
                         }
                     }
                     Tab("Support", systemImage: "heart") {
@@ -257,9 +272,10 @@ public struct FeatureList: View {
                         }
                     }
                 }
+                .tabViewStyle(.page)
                 .clipShape(.rect(cornerRadius: 15))
                 .tabBarMinimizeBehavior(.onScrollDown)
-                .frame(maxWidth: 350, maxHeight: 300)
+                .frame(maxWidth: 600, maxHeight: 300)
                 .background(.ultraThinMaterial, in: .rect(cornerRadius: 15))
                 .shadow(radius: 5)
                 .offset(x: dragOffset)
@@ -283,6 +299,7 @@ public struct FeatureList: View {
                         }
                 )
                 .transition(.move(edge: .leading).combined(with: .opacity).combined(with: .blurReplace).combined(with: .scale))
+                .padding(.horizontal, 6)
             }
         }
         .task {
@@ -301,7 +318,8 @@ public struct FeatureList: View {
                 .font(.system(size: 15, weight: .semibold))
             RoundedRectangle(cornerRadius: 10)
                 .foregroundStyle(.black.opacity(0.10))
-                .frame(width: 300, height: 250)
+                .frame(maxWidth: .infinity, maxHeight: 250)
+                .frame(height: 250)
                 .overlay(
                     ScrollView{
                         Text("""
@@ -319,6 +337,7 @@ public struct FeatureList: View {
                     }
                     .padding(5)
                 )
+                .padding(.horizontal, 10)
         }
         .padding(.top, -5)
     }
@@ -468,7 +487,7 @@ public struct FeatureList: View {
             ForEach(items) { item in
                 RoundedRectangle(cornerRadius: 3)
                     .foregroundStyle(item.color)
-                    .frame(height: 90)
+                    .frame(height: 110)
                     .overlay(
                         Text(item.name)
                             .opacity(0.65)
