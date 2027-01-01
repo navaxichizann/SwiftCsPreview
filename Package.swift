@@ -45,7 +45,7 @@ let package = Package(
             name: "SwiftCsPreview",
             exclude: findExcludedFiles(in: "Sources/SwiftCsPreview"),
             resources: [
-                .process("Resources")
+                .process("Assets/Resources")
             ]
         )
     ]
