@@ -1,6 +1,6 @@
 import SwiftUI
 
-public extension Brand {
+public extension Image {
     static let applepay = Image("applepay", bundle: .module)
     static let bluesky = Image("bsky", bundle: .module)
     static let cloudflare = Image("cloudflare", bundle: .module)
