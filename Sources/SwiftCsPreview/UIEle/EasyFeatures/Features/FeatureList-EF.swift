@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftCsPreview
 
 public struct FeatureList: View {
     @State public var SIui = false
@@ -335,7 +336,7 @@ public struct FeatureList: View {
                     """)
                         .font(.system(size: 13, weight: .light))
                     }
-                    .padding(5)
+                        .padding(5)
                 )
                 .padding(.horizontal, 10)
         }
@@ -372,7 +373,7 @@ public struct FeatureList: View {
                 }
             }, label: {
                 Text("Discord")
-                Image(systemName: "bubble.left")
+                Image(.discord)
             })
             .alert("Open Discord?", isPresented: $Alert[1]) {
                 Button("Open", role: .confirm) {
@@ -418,6 +419,7 @@ public struct FeatureList: View {
                 bool[3] = true
             }
         }, label: {
+            Image(.github)
             Text("Github")
             Image(systemName: "chevron.left.forwardslash.chevron.right")
         })
